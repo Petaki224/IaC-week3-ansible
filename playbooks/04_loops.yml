@@ -36,10 +36,7 @@
         name: '{{ item.name }}'
         shell: '{{ item.shell }}'
         state: '{{ item.state }}'
-        remove: "{{ item.state == 'absent' }}"
       loop: '{{ local_users }}'
-      loop_control:
-        label: '{{ item.name }} ({{ item.state }})'
 
     - name: Manage directories and empty files
       ansible.builtin.file:
@@ -52,5 +49,3 @@
         access_time: "{{ 'preserve' if item.state == 'touch' else omit }}"
         modification_time: "{{ 'preserve' if item.state == 'touch' else omit }}"
       loop: '{{ managed_paths }}'
-      loop_control:
-        label: '{{ item.path }}'

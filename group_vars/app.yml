@@ -11,5 +11,3 @@ time_service: chrony
 base_tools:
   - htop
   - tree
-  - jq
-  - git
