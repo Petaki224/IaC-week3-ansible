@@ -1,0 +1,31 @@
+---
+# Opdracht 3: twee plays voor twee groepen. Waarden komen uit group_vars/.
+- name: Time sync on app servers
+  hosts: app
+  become: true
+
+  tasks:
+    - name: Install {{ time_package }}
+      ansible.builtin.apt:
+        name: '{{ time_package }}'
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Start and enable {{ time_service }}
+      ansible.builtin.service:
+        name: '{{ time_service }}'
+        state: started
+        enabled: true
+
+- name: Client tools on db servers
+  hosts: db
+  become: true
+
+  tasks:
+    - name: Install client packages
+      ansible.builtin.apt:
+        name: '{{ client_packages }}'
+        state: present
+        update_cache: true
+        cache_valid_time: 3600

@@ -1,0 +1,21 @@
+---
+# Opdracht 2: pakket installeren en de service starten + enablen (groep app)
+- name: Webserver package and service
+  hosts: app
+  become: true
+
+  tasks:
+    - name: Install {{ web_package }}
+      ansible.builtin.apt:
+        name: '{{ web_package }}'
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+      tags: [packages]
+
+    - name: Start and enable {{ web_service }}
+      ansible.builtin.service:
+        name: '{{ web_service }}'
+        state: started
+        enabled: true
+      tags: [services]

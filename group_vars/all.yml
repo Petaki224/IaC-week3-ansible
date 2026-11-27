@@ -1,0 +1,40 @@
+---
+# Opdracht 4: gebruikers voor alle hosts (lijst met dictionaries)
+local_users:
+  - name: alice
+    shell: /bin/bash
+    state: present
+  - name: bob
+    shell: /bin/sh
+    state: present
+  - name: carol
+    shell: /bin/bash
+    state: absent
+
+# Opdracht 4: directories en lege bestanden met verschillende rechten en owners
+managed_paths:
+  - path: /opt/iac
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  - path: /opt/iac/alice
+    state: directory
+    owner: alice
+    group: alice
+    mode: '0700'
+  - path: /opt/iac/shared
+    state: directory
+    owner: root
+    group: bob
+    mode: '0775'
+  - path: /opt/iac/README.txt
+    state: touch
+    owner: root
+    group: root
+    mode: '0644'
+  - path: /opt/iac/shared/notes.txt
+    state: touch
+    owner: bob
+    group: bob
+    mode: '0664'

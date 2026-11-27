@@ -1,0 +1,15 @@
+---
+# Opdracht 2
+web_package: nginx
+web_service: nginx
+
+# Opdracht 3
+time_package: chrony
+time_service: chrony
+
+# Opdracht 4: basis-tools voor groep app
+base_tools:
+  - htop
+  - tree
+  - jq
+  - git
