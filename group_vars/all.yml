@@ -9,7 +9,7 @@ local_users:
     state: present
   - name: richard
     shell: /bin/bash
-    state: present
+    state: absent
 
 # Opdracht 4: directories/bestanden voor alle hosts
 managed_paths:
