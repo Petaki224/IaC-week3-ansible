@@ -2,8 +2,3 @@
 # Opdracht 3
 client_packages:
   - curl
-
-# Opdracht 4: database-pakketten voor groep db
-db_packages:
-  - mariadb-client
-  - sqlite3

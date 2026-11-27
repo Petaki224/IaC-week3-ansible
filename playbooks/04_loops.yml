@@ -1,5 +1,5 @@
 ---
-# Opdracht 4: herhalende taken. Alle lijsten komen uit group_vars/ (inventory).
+# Opdracht 4: herhalende taken. Package-lijsten komen uit inventory.ini.
 - name: Base tools on app servers
   hosts: app
   become: true
